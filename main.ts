@@ -71,6 +71,11 @@ if (posts !== null) {
     if (handles.size > 1) {
       problems.push(`posts must share one author, found: ${[...handles].join(", ")}`);
     }
+    if (handles.has("makefunai")) {
+      // The entry is the entrant's own posts answering make.fun's;
+      // listing make.fun's own account would be refused by the house.
+      problems.push("posts must not be by @makefunai itself");
+    }
   }
 }
 
